@@ -17,7 +17,7 @@ FROM eclipse-temurin:21-jdk-alpine
 WORKDIR /app
 
 # Copiamos el JAR desde la etapa de build
-COPY --from=build /app/target/camiones-0.0.1-SNAPSHOT.jar app.jar
+COPY --from=build /app/target/clientes-0.0.1-SNAPSHOT.jar app.jar
 
 # Exponemos el puerto
 EXPOSE 8081
