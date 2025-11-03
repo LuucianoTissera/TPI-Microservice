@@ -12,7 +12,7 @@ public class Camion {
     private String nombreTransportista;
     private String telefono;
     private float capPeso;
-    private float capVolumen;
-    private boolean disponibilidad;
-    private float costo;
+    private Float capVolumen;
+    private Boolean disponibilidad;
+    private Float costo;
 }
