@@ -9,6 +9,7 @@ services:
     depends_on:
       - clientes-service
       - camiones-service
+      - solicitudes-service
     networks:
       - gateway-net
 
@@ -25,6 +26,14 @@ services:
     container_name: clientes
     ports:
       - "8081:8081"
+    networks:
+      - gateway-net
+
+    solicitudes-service:
+    build: ./solicitudes
+    container_name: solicitudes
+    ports:
+      - "8083:8083"
     networks:
       - gateway-net
 
