@@ -19,6 +19,6 @@ WORKDIR /app
 # Copiamos el JAR compilado desde la etapa de build
 COPY --from=build /app/target/ApiGateway-0.0.1-SNAPSHOT.jar app.jar
 
-EXPOSE 8082
+EXPOSE 8100
 
 ENTRYPOINT ["java","-jar","app.jar"]

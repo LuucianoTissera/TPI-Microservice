@@ -20,7 +20,7 @@ WORKDIR /app
 COPY --from=build /app/target/camiones-0.0.1-SNAPSHOT.jar app.jar
 
 # Exponemos el puerto
-EXPOSE 8080
+EXPOSE 8110
 
 # Comando de arranque
 ENTRYPOINT ["java","-jar","app.jar"]

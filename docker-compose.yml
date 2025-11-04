@@ -5,7 +5,7 @@ services:
     build: ./ApiGateway
     container_name: api-gateway
     ports:
-      - "8082:8082"
+      - "8100:8100"
     depends_on:
       - clientes-service
       - camiones-service
@@ -17,7 +17,7 @@ services:
     build: ./camiones
     container_name: camiones
     ports:
-      - "8080:8080"
+      - "8110:8110"
     networks:
       - gateway-net
 
@@ -25,17 +25,32 @@ services:
     build: ./clientes
     container_name: clientes
     ports:
-      - "8081:8081"
+      - "8120:8120"
     networks:
       - gateway-net
 
-    solicitudes-service:
+  solicitudes-service:
     build: ./solicitudes
     container_name: solicitudes
     ports:
-      - "8083:8083"
+      - "8130:8130"
     networks:
       - gateway-net
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.3
+    container_name: keycloak
+    command: start-dev
+    ports:
+      - "8081:8080"
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin123
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+
+volumes:
+  keycloak_data:
 
 networks:
   gateway-net:
