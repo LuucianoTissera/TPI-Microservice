@@ -1,6 +1,9 @@
 package com.example.clientes.service;
 
 import java.math.BigDecimal;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
 
 import com.example.clientes.model.Cliente;
 import com.example.clientes.model.Contenedor;
@@ -11,6 +14,7 @@ import com.example.clientes.repository.ClienteRepository;
 import com.example.clientes.repository.ContenedorRepository;
 import com.example.clientes.repository.SolicitudRepository;
 
+@Service
 public class Servicio {
 
     private final ClienteRepository repoCliente;
@@ -60,4 +64,13 @@ public class Servicio {
         );
         return soli;
     }
+
+    public List<Solicitud> getByDni(Integer dni){
+        return repoSolicitud.findByCliente_Dni(dni);
+    }
+
+    public Solicitud getByNro(Integer nro){
+        return repoSolicitud.findByNro(nro);
+    }
+
 }

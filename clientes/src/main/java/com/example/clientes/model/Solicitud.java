@@ -39,5 +39,13 @@ public class Solicitud {
 
     @Enumerated(EnumType.STRING)
     private EstadoSolicitud estado;
+
+    private String dirOrigen;
+    private BigDecimal latOrigen;
+    private BigDecimal lonOrigen;
+
+    private String dirDestino;
+    private BigDecimal latDestino;
+    private BigDecimal lonDestino;
     
 }

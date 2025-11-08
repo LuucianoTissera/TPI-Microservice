@@ -1,7 +1,12 @@
 package com.example.clientes.controller;
 
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -9,8 +14,6 @@ import com.example.clientes.dto.SolicitudRequest;
 import com.example.clientes.model.Cliente;
 import com.example.clientes.model.Solicitud;
 import com.example.clientes.service.Servicio;
-
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 
 @RestController
 @RequestMapping("/solicitudes")
@@ -32,5 +35,15 @@ public class SolicitudController {
                                                       request.getCostoEstimado(), request.getTiempoEstimado());
 
         return ResponseEntity.ok(solicitud);
+    }
+
+    @GetMapping("/{nro}")
+    public ResponseEntity<Solicitud> getByNro(@PathVariable Integer nro){
+        return ResponseEntity.ok(servicio.getByNro(nro));
+    }
+
+    @GetMapping("/cliente/{dni}")
+    public ResponseEntity<List<Solicitud>> getByDni(@PathVariable Integer dni){
+        return ResponseEntity.ok(servicio.getByDni(dni));
     }
 }
