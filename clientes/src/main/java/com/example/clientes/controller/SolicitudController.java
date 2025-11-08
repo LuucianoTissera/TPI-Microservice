@@ -32,7 +32,8 @@ public class SolicitudController {
                                                 request.getApellido(), request.getCorreo());
 
         Solicitud solicitud = servicio.regSolicitud(cliente, request.getPeso(), request.getVolumen(),
-                                                      request.getCostoEstimado(), request.getTiempoEstimado());
+                                                      request.getCostoEstimado(), request.getTiempoEstimado(),
+                                                      request.getDirOrigen(), request.getDirDestino());
 
         return ResponseEntity.ok(solicitud);
     }

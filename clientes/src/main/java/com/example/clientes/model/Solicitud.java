@@ -2,6 +2,10 @@ package com.example.clientes.model;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.AttributeOverrides;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -40,12 +44,20 @@ public class Solicitud {
     @Enumerated(EnumType.STRING)
     private EstadoSolicitud estado;
 
-    private String dirOrigen;
-    private BigDecimal latOrigen;
-    private BigDecimal lonOrigen;
+    @Embedded
+    @AttributeOverrides({
+        @AttributeOverride(name = "direccion", column = @Column(name = "origen_direccion")),
+        @AttributeOverride(name = "latitud", column = @Column(name = "origen_latitud")),
+        @AttributeOverride(name = "longitud", column = @Column(name = "origen_longitud"))
+    })
+    private Ubicacion origen;
 
-    private String dirDestino;
-    private BigDecimal latDestino;
-    private BigDecimal lonDestino;
-    
+    @Embedded
+    @AttributeOverrides({
+        @AttributeOverride(name = "direccion", column = @Column(name = "destino_direccion")),
+        @AttributeOverride(name = "latitud", column = @Column(name = "destino_latitud")),
+        @AttributeOverride(name = "destino", column = @Column(name = "destino_longitud"))
+    })
+    private Ubicacion destino;
+
 }

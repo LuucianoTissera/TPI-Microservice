@@ -10,6 +10,7 @@ import com.example.clientes.model.Contenedor;
 import com.example.clientes.model.EstadoContenedor;
 import com.example.clientes.model.EstadoSolicitud;
 import com.example.clientes.model.Solicitud;
+import com.example.clientes.model.Ubicacion;
 import com.example.clientes.repository.ClienteRepository;
 import com.example.clientes.repository.ContenedorRepository;
 import com.example.clientes.repository.SolicitudRepository;
@@ -20,11 +21,13 @@ public class Servicio {
     private final ClienteRepository repoCliente;
     private final ContenedorRepository repoContenedor;
     private final SolicitudRepository repoSolicitud;
+    private final ServicioGeo servicioGeo;
 
-    public Servicio(ClienteRepository repoCliente, ContenedorRepository repoContenedor, SolicitudRepository repoSolicitud) {
+    public Servicio(ClienteRepository repoCliente, ContenedorRepository repoContenedor, SolicitudRepository repoSolicitud, ServicioGeo servicioGeo) {
         this.repoCliente = repoCliente;
         this.repoContenedor = repoContenedor;
         this.repoSolicitud = repoSolicitud;
+        this.servicioGeo = servicioGeo;
     }
     
     public Cliente crearCliente(Integer dni, String nombre, String apellido, String correo) {
@@ -42,7 +45,11 @@ public class Servicio {
         return c;
     }
 
-    public Solicitud regSolicitud(Cliente cl, BigDecimal peso, BigDecimal volumen,  BigDecimal costoEstimado, BigDecimal tiempoEstimado){
+    public Solicitud regSolicitud(Cliente cl, BigDecimal peso, BigDecimal volumen,  BigDecimal costoEstimado, BigDecimal tiempoEstimado,
+    String dirOrigen, String dirDestino){
+
+        Ubicacion origen = servicioGeo.obtenerUbicacion(dirOrigen);
+        Ubicacion destino = servicioGeo.obtenerUbicacion(dirDestino);
 
         Contenedor cont = repoContenedor.save(
             Contenedor.builder()
@@ -60,6 +67,8 @@ public class Servicio {
             .costoEstimado(costoEstimado)
             .tiempoEstimado(tiempoEstimado)
             .estado(EstadoSolicitud.BORRADOR)
+            .origen(origen)
+            .destino(destino)
             .build()
         );
         return soli;

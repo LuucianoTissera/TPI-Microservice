@@ -14,5 +14,7 @@ public class SolicitudRequest {
     private BigDecimal volumen;
     private BigDecimal costoEstimado;
     private BigDecimal tiempoEstimado;
+    private String dirOrigen;
+    private String dirDestino;
 }
 
